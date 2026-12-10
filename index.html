@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAP X Hotel</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+</style>
+</head>
+<body>
+<video id="v" src="TAP%20X%20Hotel%20916%20-%20%F0%9F%91%91%20Paradox%20Pictures%20Dragan%20%281080p%2C%20h264%29.mp4" autoplay muted playsinline loop></video>
+<script>
+var v=document.getElementById('v');
+document.addEventListener('click',function(){
+  v.muted=false; v.play();
+  var f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;
+  if(f) f.call(v);
+},{once:true});
+</script>
+</body>
+</html>

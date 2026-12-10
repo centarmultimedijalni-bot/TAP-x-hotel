@@ -5,19 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TAP X Hotel</title>
 <style>
-html,body{margin:0;height:100%;background:#000;overflow:hidden}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif}
 video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#play{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);cursor:pointer;border:0;width:100%}
+#play span{width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#play span:after{content:"";margin-left:10px;border-left:38px solid #111;border-top:24px solid transparent;border-bottom:24px solid transparent}
 </style>
 </head>
 <body>
-<video id="v" src="TAP%20X%20Hotel%20916%20-%20%F0%9F%91%91%20Paradox%20Pictures%20Dragan%20%281080p%2C%20h264%29.mp4" autoplay muted playsinline loop></video>
+<video id="v" src="TAP%20X%20Hotel%20916%20-%20%F0%9F%91%91%20Paradox%20Pictures%20Dragan%20%281080p%2C%20h264%29.mp4#t=0.5" preload="metadata" playsinline></video>
+<button id="play" aria-label="Pusti video"><span></span></button>
 <script>
-var v=document.getElementById('v');
-document.addEventListener('click',function(){
-  v.muted=false; v.play();
+var v=document.getElementById('v'), b=document.getElementById('play');
+b.addEventListener('click',function(){
+  b.style.display='none';
+  v.controls=true;
+  v.muted=false;
+  v.play();
   var f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;
   if(f) f.call(v);
-},{once:true});
+});
 </script>
 </body>
 </html>
